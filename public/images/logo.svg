@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Sufra Home Bakery logo</title>
+  <circle cx="32" cy="32" r="30" fill="#5B3A29"/>
+  <!-- cupcake top -->
+  <path d="M18 31c0-8 6-14 14-14s14 6 14 14c0 1.7-1.3 3-3 3H21c-1.7 0-3-1.3-3-3z" fill="#FBF3E8"/>
+  <circle cx="32" cy="15" r="3" fill="#C98A2B"/>
+  <!-- cupcake case -->
+  <path d="M21 36h22l-3 13c-.3 1.2-1.3 2-2.5 2h-11c-1.2 0-2.2-.8-2.5-2z" fill="#2E6B4E"/>
+  <path d="M27 37l1 13M32 37v13M37 37l-1 13" stroke="#5B3A29" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

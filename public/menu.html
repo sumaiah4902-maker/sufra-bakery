@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Sufra Home Bakery menu, loaded live from our database.">
+  <title>Sufra Home Bakery | Our menu</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="42" height="42">
+        <span>Sufra <small>Home Bakery</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="visually-hidden">Open menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html" aria-current="page">Our menu</a></li>
+          <li><a href="order.html">Order &amp; contact</a></li>
+          <li><a href="references.html">References</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-title">
+      <div class="container">
+        <h1>Our menu</h1>
+        <p class="lead">This menu is loaded live from our database, so prices and availability are always up to date. Prices are in Libyan dinars (LYD).</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filters" role="search">
+          <div class="field">
+            <label for="search">Search the menu</label>
+            <input type="search" id="search" placeholder="e.g. maamoul" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="">All categories</option>
+            </select>
+          </div>
+          <div class="field field-check filter-check">
+            <input type="checkbox" id="available-only">
+            <label for="available-only">Available today only</label>
+          </div>
+        </div>
+
+        <p id="menu-status" class="status-message" role="status" aria-live="polite">Loading the menu&hellip;</p>
+
+        <ul id="menu-grid" class="menu-grid"></ul>
+
+        <aside class="notice">
+          <h2>Good to know</h2>
+          <p>All items are baked to order, so please order at least <strong>one day in advance</strong>. Our kitchen uses nuts, dairy, eggs, sesame and wheat in many recipes. If you have an allergy, tell us in the notes when you order.</p>
+          <a class="btn btn-primary" href="order.html">Order now</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Sufra Home Bakery &middot; Student coursework project by Sumaya, Retaj and Fatima for CM62179 Cloud Computing, Libyan International University.</p>
+      <p><a href="references.html">References</a></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
