@@ -274,6 +274,17 @@ h3 { font-size: 1.2rem; margin: 0 0 0.5rem; }
   flex-direction: column;
   gap: 0.5rem;
 }
+.menu-photo {
+  width: calc(100% + 2.5rem);
+  max-width: none;
+  margin: -1.25rem -1.25rem 0.5rem;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius) var(--radius) 0 0;
+  display: block;
+}
+.is-unavailable .menu-photo { filter: grayscale(0.6); }
 .menu-item h3 { margin: 0; font-size: 1.2rem; }
 .menu-item p { margin: 0; color: var(--muted); flex-grow: 1; }
 .menu-cat {

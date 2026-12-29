@@ -61,6 +61,20 @@
     const availableOnly = document.getElementById('available-only');
     let products = [];
 
+  // Photo for each menu item, matched by the start of its name (images/products/)
+  const PHOTOS = [
+    ['date maamoul', 'maamoul'], ['ghraiba', 'ghraiba'], ['maqrouth', 'maqrouth'],
+    ['ka', 'kaak'], ['basbousa', 'basbousa'], ['chocolate', 'chocolate-cake'],
+    ['date and walnut', 'date-walnut-cake'], ['pistachio', 'pistachio-cheesecake'],
+    ['cinnamon', 'cinnamon-rolls'], ['cheese fatayer', 'cheese-fatayer'],
+    ['zaatar', 'zaatar-manaeesh'], ['milk bread', 'milk-bread']
+  ];
+  function photoFor(name) {
+    const n = String(name).toLowerCase();
+    const hit = PHOTOS.find(function (x) { return n.indexOf(x[0]) === 0; });
+    return hit ? 'images/products/' + hit[1] + '.jpg' : null;
+  }
+
     function render() {
       const term = search.value.trim().toLowerCase();
       const cat = category.value;
@@ -75,6 +89,16 @@
       grid.innerHTML = '';
       rows.forEach(function (p) {
         const li = el('li', 'menu-item' + (p.IsAvailable ? '' : ' is-unavailable'));
+        const src = photoFor(p.Name);
+        if (src) {
+          const img = el('img', 'menu-photo');
+          img.src = src;
+          img.alt = p.Name;
+          img.loading = 'lazy';
+          img.width = 520;
+          img.height = 520;
+          li.appendChild(img);
+        }
         li.appendChild(el('span', 'menu-cat', p.Category));
         li.appendChild(el('h3', '', p.Name));
         li.appendChild(el('p', '', p.Description));
