@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Order sweets, cakes and pastries from Sufra Home Bakery or get in touch.">
+  <title>Sufra Home Bakery | Order &amp; contact</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="42" height="42">
+        <span>Sufra <small>Home Bakery</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="visually-hidden">Open menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Our menu</a></li>
+          <li><a href="order.html" aria-current="page">Order &amp; contact</a></li>
+          <li><a href="references.html">References</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-title">
+      <div class="container">
+        <h1>Place an order</h1>
+        <p class="lead">Add items to your basket, then go to checkout. We will call you within a few hours to confirm your order. Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <form id="order-form" class="form" novalidate>
+          <div id="form-errors" class="form-summary" role="alert" tabindex="-1" hidden></div>
+
+          <fieldset>
+            <legend>1. Your basket</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="productId">Item</label>
+                <select id="productId" name="productId">
+                  <option value="">Loading menu&hellip;</option>
+                </select>
+                <p class="field-error" id="productId-error"></p>
+              </div>
+              <div class="field">
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" name="quantity" min="1" max="20" value="1" inputmode="numeric">
+                <p class="field-error" id="quantity-error"></p>
+              </div>
+            </div>
+            <p class="order-total" id="line-total" aria-live="polite"></p>
+            <button type="button" class="btn btn-secondary" id="add-btn">Add to basket</button>
+
+            <div id="added-panel" class="added-panel" role="status" tabindex="-1" hidden>
+              <p id="added-text"></p>
+              <p class="added-question">Would you like to continue shopping or go to checkout?</p>
+              <div class="hero-actions">
+                <a class="btn btn-secondary" href="menu.html" id="continue-btn">Continue shopping</a>
+                <button type="button" class="btn btn-primary" id="checkout-btn">Go to checkout</button>
+              </div>
+            </div>
+
+            <div class="basket" aria-live="polite">
+              <h2 class="basket-title">Basket</h2>
+              <p id="basket-empty" class="small">Your basket is empty. Choose an item and select &ldquo;Add to basket&rdquo;.</p>
+              <table id="basket-table" class="basket-table" hidden>
+                <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Price</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead>
+                <tbody id="basket-body"></tbody>
+                <tfoot><tr><th scope="row" colspan="2">Total</th><td id="basket-total" colspan="2"></td></tr></tfoot>
+              </table>
+            </div>
+          </fieldset>
+
+          <div id="checkout" hidden>
+            <fieldset>
+              <legend>2. Pickup or delivery</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="requestedDate">Date needed *</label>
+                  <input type="date" id="requestedDate" name="requestedDate" required>
+                  <p class="hint">At least one day from today.</p>
+                  <p class="field-error" id="requestedDate-error"></p>
+                </div>
+                <div class="field">
+                  <span class="label" id="fulfilment-label">Pickup or delivery? *</span>
+                  <div class="radio-group" role="radiogroup" aria-labelledby="fulfilment-label">
+                    <label class="radio"><input type="radio" name="fulfilment" value="Pickup" checked> Pickup</label>
+                    <label class="radio"><input type="radio" name="fulfilment" value="Delivery"> Delivery</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field" id="area-field" hidden>
+                <label for="area">Delivery area *</label>
+                <select id="area" name="area">
+                  <option value="">Choose an area</option>
+                  <option>Benghazi Centre</option>
+                  <option>Al-Fuwayhat</option>
+                  <option>Al-Hadaiq</option>
+                  <option>Al-Kish</option>
+                  <option>Al-Sabri</option>
+                  <option>Garyounis</option>
+                  <option>Al-Hawari</option>
+                  <option>Other</option>
+                </select>
+                <p class="field-error" id="area-error"></p>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>3. Payment</legend>
+              <div class="field">
+                <span class="label" id="timing-label">When would you like to pay? *</span>
+                <div class="radio-group" role="radiogroup" aria-labelledby="timing-label">
+                  <label class="radio"><input type="radio" name="paymentTiming" value="On receipt" checked> On pickup or delivery</label>
+                  <label class="radio"><input type="radio" name="paymentTiming" value="In advance"> In advance</label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="paymentMethod">Payment method *</label>
+                <select id="paymentMethod" name="paymentMethod" required></select>
+                <p class="hint" id="payment-hint"></p>
+                <p class="field-error" id="paymentMethod-error"></p>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>4. Your details</legend>
+              <div class="field">
+                <label for="customerName">Full name *</label>
+                <input type="text" id="customerName" name="customerName" autocomplete="name" maxlength="100" required>
+                <p class="field-error" id="customerName-error"></p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Mobile number *</label>
+                  <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="091 234 5678" maxlength="20" required>
+                  <p class="field-error" id="phone-error"></p>
+                </div>
+                <div class="field">
+                  <label for="email">Email (optional)</label>
+                  <input type="email" id="email" name="email" autocomplete="email" maxlength="150">
+                  <p class="field-error" id="email-error"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="notes">Notes (optional)</label>
+                <textarea id="notes" name="notes" rows="4" maxlength="500" placeholder="A message on the cake, allergies, a preferred pickup time&hellip;"></textarea>
+                <p class="hint"><span id="char-count">0</span> / 500 characters</p>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary" id="submit-btn">Place order</button>
+          </div>
+          <p id="form-result" class="status-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="contact-info">
+          <h2>Opening hours</h2>
+          <dl>
+            <dt>Order times</dt>
+            <dd>Saturday to Thursday, 9:00 am &ndash; 8:00 pm</dd>
+            <dt>Pickup</dt>
+            <dd>Collect your order from our home kitchen in Benghazi. We will send you the location once your order is confirmed.</dd>
+            <dt>Delivery</dt>
+            <dd>We deliver anywhere in Benghazi for a small fee, payable on delivery.</dd>
+            <dt>Payment</dt>
+            <dd>Pay in cash or by bank card when you collect or receive your order, or pay in advance with Edfali, MobiCash or Sadad. We will send you the payment details when we confirm your order. We will never ask for your card details online.</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Sufra Home Bakery &middot; Student coursework project by Sumaya, Retaj and Fatima for CM62179 Cloud Computing, Libyan International University.</p>
+      <p><a href="references.html">References</a></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
