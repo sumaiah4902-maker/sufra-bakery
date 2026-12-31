@@ -456,3 +456,28 @@ textarea { resize: vertical; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- Basket and checkout (order page) ---------- */
+.added-panel {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--pistachio);
+  border-radius: 12px;
+  background: #F1F8EE;
+}
+.added-panel p { margin: 0 0 0.4rem; }
+.added-panel #added-text { font-weight: 700; color: var(--ok); }
+.added-panel .hero-actions { margin-top: 0.75rem; }
+.basket { margin-top: 1.5rem; }
+.basket-title { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.basket-table { width: 100%; border-collapse: collapse; }
+.basket-table th, .basket-table td { text-align: left; padding: 0.55rem 0.4rem; border-bottom: 1px solid #E6DCCF; }
+.basket-table tfoot th, .basket-table tfoot td { font-weight: 700; color: var(--cocoa-dark); border-bottom: none; }
+.link-btn {
+  background: none; border: none; padding: 0; cursor: pointer;
+  color: var(--bad); font: inherit; text-decoration: underline;
+}
+.basket-note {
+  padding: 0.75rem 1rem; border-radius: 10px;
+  background: #F1F8EE; border: 1px solid var(--pistachio); font-weight: 600;
+}
